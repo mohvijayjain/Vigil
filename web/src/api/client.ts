@@ -1,10 +1,18 @@
-// The only file that talks to the API. Every call goes to /api/..., which
-// the dev server (vite.config.ts) forwards to the real API with the key.
+// The only file that talks to the API.
+//
+// Where the API lives:
+//   * local dev and the EC2-hosted UI: "/api" on the same site (the dev
+//     server or Caddy forwards it and adds the API key);
+//   * a UI hosted elsewhere (Vercel): VITE_API_BASE_URL, the full address
+//     of the server's /api route, e.g. https://<server>/api. Caddy adds
+//     the key there too, so the browser never has it.
 
 import type {
   FeatureScore, Health, ModelInfo, MonitoringRun, PredictionLog,
   PredictRequest, PredictResponse, RetrainingEvent, RunResult,
 } from './types'
+
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '/api').replace(/\/$/, '')
 
 export type ApiErrorKind = 'offline' | 'unauthorized' | 'not_found' | 'rejected' | 'server'
 
@@ -23,7 +31,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response
 
   try {
-    response = await fetch(`/api${path}`, init)
+    response = await fetch(`${API_BASE}${path}`, init)
   } catch {
     throw new ApiError('offline', 'The backend could not be reached.')
   }
