@@ -4,6 +4,8 @@
 #
 # Differences from local:
 #   * only Caddy is reachable from outside (80/443, automatic HTTPS);
+#   * Caddy also serves the React UI (built from web/) and adds the API key
+#     to the UI's /api/... calls;
 #   * the API, Postgres and MLflow publish no host ports at all.
 # Requires Docker Compose >= 2.24 (the !reset tag).
 
@@ -19,7 +21,10 @@ services:
     ports: !reset []
 
   caddy:
-    image: caddy:2
+    # Stock Caddy plus the built React UI (web/Dockerfile)
+    build:
+      context: ./web
+    image: sentinel-caddy:latest
     container_name: sentinel-caddy
     restart: unless-stopped
     ports:
@@ -27,6 +32,8 @@ services:
       - "443:443"
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:?Set SITE_ADDRESS in .env, e.g. 13-201-5-20.sslip.io}
+      # Added by Caddy to the React UI's /api/... requests (see Caddyfile)
+      API_KEY: ${API_KEY:?Set API_KEY in .env}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data          # HTTPS certificates: keep across restarts

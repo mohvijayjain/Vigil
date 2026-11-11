@@ -1,6 +1,15 @@
-# Public HTTPS entry point for the Sentinel-AI API.
+# Public HTTPS entry point for Sentinel-AI: the React UI and the API.
 # SITE_ADDRESS comes from .env (e.g. 13-201-5-20.sslip.io or api.example.com);
 # Caddy obtains and renews the certificate automatically.
+
+(sentinel_api) {
+	reverse_proxy sentinel-api:8000 {
+		transport http {
+			# An uploaded monitoring run is synchronous and takes minutes
+			read_timeout 15m
+		}
+	}
+}
 
 {$SITE_ADDRESS} {
 	encode gzip
@@ -10,10 +19,36 @@
 		max_size 320MB
 	}
 
-	reverse_proxy sentinel-api:8000 {
-		transport http {
-			# An uploaded monitoring run is synchronous and takes minutes
-			read_timeout 15m
+	# 1. The React UI calls /api/... Caddy strips the /api prefix and adds
+	#    the API key itself, so the key never reaches the browser.
+	#    NOTE: until the UI has a login, this makes the API usable by anyone
+	#    who can open the site.
+	handle_path /api/* {
+		reverse_proxy sentinel-api:8000 {
+			header_up X-API-Key {$API_KEY}
+			transport http {
+				read_timeout 15m
+			}
 		}
+	}
+
+	# 2. Direct API clients that send their own key (Streamlit Cloud, scripts)
+	@own_key header X-API-Key *
+	handle @own_key {
+		import sentinel_api
+	}
+
+	# 3. Public API endpoints: health check and API docs
+	@public_api path /health /docs /openapi.json
+	handle @public_api {
+		import sentinel_api
+	}
+
+	# 4. Everything else is the React UI. Unknown paths return index.html,
+	#    so page URLs such as /monitoring/history work on refresh.
+	handle {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
 	}
 }

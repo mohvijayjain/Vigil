@@ -2,7 +2,7 @@
 
 **A self-healing ML pipeline.** Sentinel-AI serves a LightGBM model that predicts NYC taxi trip duration. It watches production data for drift, decides on its own when the model needs retraining, retrains it, and promotes the new model only if it passes strict validation gates. An AI assistant (RAG) explains every decision in plain English.
 
-**🚀 Live demo:** [mohvijayjain-sentinel-ai-frontendapp-1pecn3.streamlit.app](https://mohvijayjain-sentinel-ai-frontendapp-1pecn3.streamlit.app/)
+**🚀 Live demo:** [13-238-147-44.sslip.io](https://13-238-147-44.sslip.io/) (React UI, online when the backend is running) · [Streamlit UI](https://mohvijayjain-sentinel-ai-frontendapp-1pecn3.streamlit.app/) (always online)
 
 > **Note:** the UI is always online, but the backend runs on AWS EC2 and is kept stopped to save cost. If the UI shows *Backend: Offline*, email **[mohvijayjain12@gmail.com](mailto:mohvijayjain12@gmail.com)** and I'll start it for you.
 
@@ -244,7 +244,7 @@ flowchart LR
 | API | FastAPI, Uvicorn, SQLAlchemy |
 | Storage | PostgreSQL 15, ChromaDB |
 | GenAI | RAG with NVIDIA embeddings + LLM, relevance threshold, cited sources |
-| UI | Streamlit |
+| UI | React, TypeScript, TanStack Query, Tailwind CSS, Recharts (new) · Streamlit (original) |
 | Infra | Docker Compose, Caddy (HTTPS), AWS EC2, Streamlit Community Cloud |
 | Testing | pytest (800+ tests, no external services needed) |
 
@@ -262,6 +262,7 @@ src/
   evaluation/   bootstrap, segment and recent-data gates
   rag/          ChromaDB store, embeddings, retriever, LLM, index rebuild
   database/     PostgreSQL access and migrations
+web/            React + TypeScript UI (see web/README.md)
 frontend/       Streamlit UI (views/ = pages, api_client.py = the only API caller)
 deploy/         AWS EC2 deployment: compose override, Caddyfile, setup + data migration scripts
 docker/mlflow/  MLflow server image
@@ -296,10 +297,11 @@ tests/          pytest suite
 | API docs | http://localhost:8000/docs |
 | MLflow | http://localhost:5000 |
 | Streamlit | http://localhost:8501 |
+| React UI (`cd web && npm install && npm run dev`) | http://localhost:5173 |
 
 ## Deploy
 
-See [deploy/README.md](deploy/README.md) for the AWS EC2 setup (Caddy HTTPS, data migration) and [frontend/README.md](frontend/README.md) for the Streamlit UI.
+See [deploy/README.md](deploy/README.md) for the AWS EC2 setup (Caddy HTTPS, data migration) [web/README.md](web/README.md) for the React UI, and [frontend/README.md](frontend/README.md) for the Streamlit UI.
 
 ## License
 

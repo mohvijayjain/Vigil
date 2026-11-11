@@ -5,3 +5,9 @@ __pycache__/
 .pytest_cache/
 .env
 tests/
+# Not part of the API image
+web/
+frontend/
+.claude/
+sentinel-transfer/
+node_modules/

@@ -1,12 +1,13 @@
 # Deploy Sentinel-AI on AWS (one EC2 instance)
 
-The existing Docker Compose stack (API, PostgreSQL, MLflow) runs on one EC2 instance, with **Caddy** in front providing automatic HTTPS. The Streamlit Cloud UI then talks to `https://<your-address>`.
+The existing Docker Compose stack (API, PostgreSQL, MLflow) runs on one EC2 instance, with **Caddy** in front providing automatic HTTPS. Caddy also serves the React UI (`web/`) at `https://<your-address>/`. The Streamlit Cloud UI can talk to the same address.
 
 Only ports 80 and 443 are public. PostgreSQL, MLflow and the API's own port are not reachable from the internet.
 
 ```
-Streamlit Cloud ──HTTPS──▶ Caddy :443 ──▶ sentinel-api :8000 ──▶ postgres / mlflow
-                           (EC2, only public entry point)
+Browser (React UI) ─┐
+                    ├─HTTPS─▶ Caddy :443 ──▶ sentinel-api :8000 ──▶ postgres / mlflow
+Streamlit Cloud ────┘         (EC2, only public entry point; also serves the React UI)
 ```
 
 ## 0. Before you start
@@ -118,6 +119,25 @@ SENTINEL_API_KEY = "<the API_KEY from the server's .env>"
 
 Save and reboot the app. The banners disappear and the sidebar shows **Backend: ● Connected**.
 
+## 8. The React UI
+
+Nothing extra to configure. `docker compose ... up -d --build` builds `web/` into the Caddy image, and Caddy serves it at:
+
+```
+https://<SITE_ADDRESS>/
+```
+
+How requests are routed (`deploy/Caddyfile`):
+
+| Request | Goes to |
+|---|---|
+| `/api/...` | The API. Caddy removes `/api` and adds the `X-API-Key` header itself, so the browser never has the key |
+| Any request that sends its own `X-API-Key` (Streamlit Cloud, scripts) | The API, unchanged |
+| `/health`, `/docs`, `/openapi.json` | The API (public endpoints) |
+| Everything else | The React UI |
+
+**Until the UI has a login, anyone who can open the site can use the API through `/api/...`** (run monitoring, predictions, the assistant). Keep the instance stopped when you are not demoing, and add login before leaving it running.
+
 ## Everyday operations (on the server, in `~/Sentinel-AI`)
 
 Set an alias for the long compose command first:
@@ -130,7 +150,7 @@ alias dc='docker compose -f docker-compose.yml -f deploy/docker-compose.aws.yml'
 |---|---|
 | Status | `dc ps` |
 | API logs | `dc logs -f sentinel-api` |
-| Deploy new code | `git pull && dc up -d --build sentinel-api` |
+| Deploy new code (API and UI) | `git pull && dc up -d --build sentinel-api caddy` |
 | Apply `.env` changes | `dc up -d --force-recreate sentinel-api` |
 | Restart everything | `dc up -d` |
 
