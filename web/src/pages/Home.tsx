@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, CodeXml, Mail } from 'lucide-react'
-import { useHistory, useLatestRun, useModelInfo, useRetrainingEvents } from '../api/hooks'
+import { useHealth, useHistory, useLatestRun, useModelInfo, useRetrainingEvents } from '../api/hooks'
 import { ACTION_BANDS, DEMO_VIDEO_URL, GITHUB_URL, requestDemoByEmail } from '../lib/site'
 import { fmtVersion, retrainingDecision } from '../lib/format'
 import { ActionBadge, Card, DecisionBadge } from '../components/ui'
@@ -252,7 +252,10 @@ function LiveStatus() {
   const history = useHistory(200)
   const events = useRetrainingEvents(50)
 
-  const offline = model.isError && latest.isError
+  const health = useHealth()
+
+  // The health check answers first, so the card flips to offline at once
+  const offline = health.isError || (model.isError && latest.isError)
   const lastEvent = events.data?.[0]
 
   return (
