@@ -204,6 +204,7 @@ def serving_artifacts(serving_app, tmp_path, monkeypatch):
 
     from src.serving import config, model_loader, routes
 
+    monkeypatch.setattr(config, "MLFLOW_TRACKING_URI", None)
     paths = {
         "MODEL_PATH": tmp_path / "model.pkl",
         "FEATURES_PATH": tmp_path / "features.json",

@@ -18,6 +18,7 @@ from src.database.drift_repository import (
     get_prediction_logs,
 )
 from src.serving.routes import verify_api_key
+from src.serving.model_loader import serving_model
 from src.monitoring import upload_monitoring
 
 
@@ -167,7 +168,7 @@ def run_monitoring(
         result = upload_monitoring.run_uploaded_dataset(
             upload_path,
             run_dir,
-            model=request.app.state.model,
+            model=serving_model(request.app).model,
             file_name=file_name,
             label=label,
         )

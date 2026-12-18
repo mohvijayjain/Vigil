@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Sentinel-AI video</title>
+  <script type="module" crossorigin src="./assets/index-DW-M0O4v.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C5x8Li1X.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · HOOK -->
+  <section class="scene" id="s1">
+    <div class="absolute left-[56px] top-[44px]">
+      <h1 id="s1a" class="text-[46px] font-semibold leading-[1.1]">Your model is drifting.</h1>
+      <h1 id="s1b" class="text-[46px] font-semibold leading-[1.1] text-accent">Nobody's watching.</h1>
+    </div>
+    <section id="s1card" class="absolute left-[56px] top-[188px] w-[848px] rounded-md border border-line bg-surface">
+      <div class="flex items-baseline justify-between gap-3 px-5 pt-4">
+        <h2 class="text-[15px] font-semibold">Drift score over time</h2>
+        <span class="text-xs text-muted">Weighted overall, 0 to 1</span>
+      </div>
+      <div class="px-5 pb-4 pt-3">
+        <svg viewBox="0 0 808 250" width="808" height="250" class="block">
+          <rect x="0" y="10"  width="700" height="50" fill="#fee4e2"/>
+          <rect x="0" y="60"  width="700" height="50" fill="#ffedd5"/>
+          <rect x="0" y="110" width="700" height="50" fill="#fef3c7"/>
+          <rect x="0" y="160" width="700" height="50" fill="#dcfce7"/>
+          <g font-family="IBM Plex Sans" font-size="11.5" font-weight="600" letter-spacing=".04em">
+            <text x="712" y="39"  fill="#b42318">RETRAIN</text>
+            <text x="712" y="89"  fill="#c2410c">ALERT</text>
+            <text x="712" y="139" fill="#a16207">MONITOR</text>
+            <text x="712" y="189" fill="#15803d">WAIT</text>
+          </g>
+          <g font-family="IBM Plex Sans" font-size="11" fill="#a39e93">
+            <text x="20" y="232" text-anchor="middle">Jan</text>
+            <text x="152" y="232" text-anchor="middle">Feb</text>
+            <text x="284" y="232" text-anchor="middle">Mar</text>
+            <text x="416" y="232" text-anchor="middle">Apr</text>
+            <text x="548" y="232" text-anchor="middle">May</text>
+            <text x="680" y="232" text-anchor="middle">Jun</text>
+          </g>
+          <path id="s1line" d="" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="s1dot" r="6" fill="#0f766e" stroke="#fff" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <span id="s1badge" class="absolute right-[150px] top-[50px] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-sans font-semibold leading-[1.45] tracking-wide px-3 py-1 text-[13px] bg-critical-soft text-critical border border-critical/30 shadow-sm">
+        <span class="size-1.5 rounded-full bg-current"></span>RETRAIN
+      </span>
+    </section>
+  </section>
+
+  <!-- 2 · REVEAL -->
+  <section class="scene" id="s2">
+    <div class="flex h-full flex-col items-center justify-center text-center">
+      <div id="s2logo" class="flex items-center gap-4">
+        <span class="grid size-[64px] place-items-center rounded-full bg-accent text-white shadow-md">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path id="s2check" d="m9 12 2 2 4-4" pathLength="1" stroke-dasharray="1"/></svg>
+        </span>
+        <span class="font-serif text-[54px] font-semibold">Sentinel-AI</span>
+      </div>
+      <p id="s2eyebrow" class="mt-7 text-[14px] font-semibold uppercase tracking-[0.14em] text-accent">Self-healing ML pipeline</p>
+      <h1 id="s2head" class="mt-3 max-w-[760px] text-[38px] font-semibold leading-[1.15]">A production model that notices drift and repairs itself.</h1>
+    </div>
+  </section>
+
+  <!-- 3 · DETECT -->
+  <section class="scene" id="s3">
+    <div id="s3left" class="absolute left-[56px] top-[150px] w-[350px]">
+      <p class="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">Monitor · Decide</p>
+      <h2 class="mt-3 text-[40px] font-semibold leading-[1.1]">Three detectors.<br/>One drift score.</h2>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">Input drift, SHAP importance shift and prediction drift, weighted into one action.</p>
+    </div>
+    <div class="absolute left-[450px] top-[52px] w-[454px] space-y-3">
+      <section id="s3card" class="rounded-md border border-line bg-surface">
+        <div class="flex items-baseline justify-between gap-3 px-5 pt-4">
+          <h2 class="text-[15px] font-semibold">Detector breakdown</h2>
+          <span class="text-xs text-muted">Latest monitoring run</span>
+        </div>
+        <div class="px-5 pb-5 pt-3">
+          <div class="space-y-3.5">
+            <div class="s3row">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-medium">Statistical<span class="ml-1.5 text-xs font-normal text-muted">× 0.4</span></span>
+                <span class="tabular font-medium s3val">0.82</span>
+              </div>
+              <div class="mt-1.5"><div class="h-1.5 overflow-hidden rounded-full bg-line-soft"><div class="h-full rounded-full bg-accent s3bar" style="width:0%"></div></div></div>
+              <div class="mt-1 text-xs text-muted">PSI, KS and JS on input features</div>
+            </div>
+            <div class="s3row">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-medium">SHAP<span class="ml-1.5 text-xs font-normal text-muted">× 0.3</span></span>
+                <span class="tabular font-medium s3val">0.71</span>
+              </div>
+              <div class="mt-1.5"><div class="h-1.5 overflow-hidden rounded-full bg-line-soft"><div class="h-full rounded-full bg-accent s3bar" style="width:0%"></div></div></div>
+              <div class="mt-1 text-xs text-muted">Shift in feature importance</div>
+            </div>
+            <div class="s3row">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-medium">Prediction<span class="ml-1.5 text-xs font-normal text-muted">× 0.3</span></span>
+                <span class="tabular font-medium s3val">0.78</span>
+              </div>
+              <div class="mt-1.5"><div class="h-1.5 overflow-hidden rounded-full bg-line-soft"><div class="h-full rounded-full bg-accent s3bar" style="width:0%"></div></div></div>
+              <div class="mt-1 text-xs text-muted">Shift in model outputs</div>
+            </div>
+          </div>
+          <div class="mt-4 flex justify-between border-t border-line pt-3 font-semibold">
+            <span>Weighted overall</span>
+            <span id="s3overall" class="tabular">0.000</span>
+          </div>
+        </div>
+      </section>
+      <div id="s3stat" class="rounded-md border border-line border-t-[3px] border-t-accent bg-surface px-5 py-4">
+        <div class="text-[13px] font-medium text-muted">Action</div>
+        <div class="tabular mt-1.5 flex min-h-9 flex-wrap items-center gap-2.5 text-[27px] font-semibold leading-9 tracking-tight">
+          <span id="s3badge" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-sans font-semibold leading-[1.45] tracking-wide px-3 py-1 text-[13px] bg-critical-soft text-critical"><span class="size-1.5 rounded-full bg-current"></span>RETRAIN</span>
+          <span id="s3note" class="text-[13px] font-normal tracking-normal text-muted">0.775 ≥ 0.75: retrain automatically</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · HEAL -->
+  <section class="scene" id="s4">
+    <div id="s4left" class="absolute left-[56px] top-[150px] w-[350px]">
+      <p class="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">Heal</p>
+      <h2 class="mt-3 text-[40px] font-semibold leading-[1.1]">Retrains itself.</h2>
+      <h2 class="text-[40px] font-semibold leading-[1.1] text-accent">Ships only if every gate passes.</h2>
+    </div>
+    <div class="absolute left-[450px] top-[44px] w-[454px] space-y-3">
+      <section id="s4card" class="rounded-md border border-line bg-surface">
+        <div class="flex items-baseline justify-between gap-3 px-5 pt-4">
+          <h2 class="text-[15px] font-semibold">Validation gates</h2>
+          <span class="text-xs text-muted">All four must pass</span>
+        </div>
+        <div class="px-5 pb-5 pt-3">
+          <ol class="space-y-3">
+            <li class="flex items-start gap-3 s4gate">
+              <span class="tabular grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-strong">1</span>
+              <div class="flex-1"><div class="font-medium">Frozen test metrics</div><div class="text-[13px] text-muted">RMSE at least 1% better, MAE and R² no worse.</div></div>
+              <span class="s4mark grid size-6 shrink-0 place-items-center rounded-full bg-good-soft text-good"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </li>
+            <li class="flex items-start gap-3 s4gate">
+              <span class="tabular grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-strong">2</span>
+              <div class="flex-1"><div class="font-medium">Bootstrap</div><div class="text-[13px] text-muted">The improvement must hold under resampling.</div></div>
+              <span class="s4mark grid size-6 shrink-0 place-items-center rounded-full bg-good-soft text-good"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </li>
+            <li class="flex items-start gap-3 s4gate">
+              <span class="tabular grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-strong">3</span>
+              <div class="flex-1"><div class="font-medium">Segment</div><div class="text-[13px] text-muted">JFK, LaGuardia, Newark: none over 10% worse.</div></div>
+              <span class="s4mark grid size-6 shrink-0 place-items-center rounded-full bg-critical-soft text-critical"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+            </li>
+            <li class="flex items-start gap-3 s4gate">
+              <span class="tabular grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-strong">4</span>
+              <div class="flex-1"><div class="font-medium">Recent data</div><div class="text-[13px] text-muted">Latest month within 10% of its own test error.</div></div>
+              <span class="s4mark grid size-6 shrink-0 place-items-center rounded-full bg-good-soft text-good"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <div id="s4stat" class="rounded-md border border-line border-t-[3px] border-t-accent bg-surface px-5 py-4">
+        <div class="text-[13px] font-medium text-muted">Challenger decision</div>
+        <div class="tabular mt-1.5 flex min-h-9 flex-wrap items-center gap-2.5 text-[27px] font-semibold leading-9 tracking-tight">
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-sans font-semibold leading-[1.45] tracking-wide px-3 py-1 text-[13px] bg-critical-soft text-critical"><span class="size-1.5 rounded-full bg-current"></span>REJECTED</span>
+          <span class="text-[13px] font-normal tracking-normal text-muted">Champion stays in production.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · EXPLAIN -->
+  <section class="scene" id="s5">
+    <div id="s5left" class="absolute left-[56px] top-[160px] w-[350px]">
+      <p class="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">Explain</p>
+      <h2 class="mt-3 text-[40px] font-semibold leading-[1.1]">Ask why.</h2>
+      <h2 class="text-[40px] font-semibold leading-[1.1] text-accent">It answers from the record.</h2>
+    </div>
+    <div id="s5app" class="absolute left-[450px] top-[60px] w-[454px]">
+      <h1 class="text-[22px] font-semibold leading-tight">AI Assistant</h1>
+      <p class="mt-1 text-[13px] text-muted">Answers come only from recorded runs and retraining events.</p>
+      <div class="mt-4 rounded-md border border-line bg-surface">
+        <div class="h-[236px] space-y-4 px-5 py-5">
+          <div id="s5user" class="flex justify-end">
+            <div class="max-w-[78%] whitespace-pre-wrap rounded-md px-4 py-2.5 text-[14px] leading-relaxed bg-accent text-white">Why was the challenger rejected?</div>
+          </div>
+          <div id="s5think" class="flex items-center gap-2 text-muted text-[13px]">
+            <svg id="s5spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            Retrieving context and writing an answer
+          </div>
+          <div id="s5bot" class="flex">
+            <div class="max-w-[92%] rounded-md px-4 py-2.5 text-[14px] leading-relaxed border border-line bg-page"><span id="s5text"></span></div>
+          </div>
+        </div>
+        <div class="flex gap-2 border-t border-line p-3">
+          <div class="input mt-0 flex-1 whitespace-nowrap overflow-hidden"><span id="s5input" class="text-faint">Ask about drift, monitoring runs or retraining</span><span id="s5caret" class="inline-block w-px h-[15px] align-[-3px] bg-ink ml-px"></span></div>
+          <span id="s5btn" class="inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-[13px] font-semibold bg-accent text-white">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></svg>Ask</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · OUTRO -->
+  <section class="scene" id="s6">
+    <div class="flex h-full flex-col items-center justify-center text-center">
+      <div id="s6logo" class="flex items-center gap-4">
+        <span class="grid size-[56px] place-items-center rounded-full bg-accent text-white shadow-md">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span class="font-serif text-[48px] font-semibold">Sentinel-AI</span>
+      </div>
+      <h2 id="s6tag" class="mt-5 text-[30px] font-semibold">Detect. Decide. Retrain. <span class="text-accent">Explain.</span></h2>
+      <div id="s6chips" class="mt-6 flex flex-wrap justify-center gap-2 max-w-[720px]">
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">LightGBM</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">MLflow</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">FastAPI</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">PostgreSQL</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">ChromaDB RAG</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">React</span>
+        <span class="chip border-transparent bg-accent-soft px-3.5 py-1.5 text-[13px] font-semibold text-accent-strong">800+ automated tests</span>
+        <span class="chip border-transparent bg-accent-soft px-3.5 py-1.5 text-[13px] font-semibold text-accent-strong">Live on AWS</span>
+      </div>
+      <p id="s6url" class="mt-7 inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-[15px] font-semibold text-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+        github.com/mohvijayjain/Sentinel-AI
+      </p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

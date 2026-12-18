@@ -1,0 +1,25 @@
+@import "../../../web/src/index.css";
+@source "./index.html";
+@source "./video.js";
+
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#stage {
+  position: absolute; left: 0; top: 0; width: 960px; height: 540px;
+  transform: scale(2); transform-origin: 0 0; overflow: hidden;
+  background:
+    radial-gradient(600px 340px at 85% 10%, rgba(15,118,110,0.07), transparent 70%),
+    radial-gradient(500px 300px at 5% 100%, rgba(15,118,110,0.05), transparent 70%),
+    #fafaf7;
+}
+.scene { position: absolute; inset: 0; display: none; }
+.chip { display:inline-flex; align-items:center; border-radius:9999px; }
+.win { position:absolute; left:56px; top:104px; width:848px; height:412px; border-radius:10px; overflow:hidden;
+  background:#fafaf7; border:1px solid #e5e2da; box-shadow:0 24px 60px -20px rgba(28,25,23,.28), 0 4px 14px rgba(28,25,23,.06); }
+.winbar { height:26px; display:flex; align-items:center; gap:6px; padding:0 12px; background:#fff; border-bottom:1px solid #efede7; }
+.winbar i { width:8px; height:8px; border-radius:9999px; background:#e5e2da; display:block; }
+.vp { position:absolute; left:0; top:26px; width:848px; height:386px; overflow:hidden; }
+.vp img { max-width:none; height:auto; position:absolute; left:0; top:0; transform-origin:0 0; }
+.ring { position:absolute; border:2px solid #0f766e; border-radius:8px; box-shadow:0 0 0 4px rgba(15,118,110,.15); pointer-events:none; }
+.ringlabel { position:absolute; white-space:nowrap; background:#0f766e; color:#fff; font-size:11px; font-weight:600; padding:3px 8px; border-radius:9999px; }
+#cursor { position:absolute; width:20px; height:20px; pointer-events:none; }
+#ripple { position:absolute; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:9999px; border:2px solid #0f766e; }

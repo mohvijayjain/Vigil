@@ -4,6 +4,10 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
+# Follow the training registry when configured, otherwise serve local files.
+MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI")
+CHAMPION_POLL_SECONDS = 30
+
 # Model Paths
 MODEL_PATH = os.getenv("MODEL_PATH", "model/model.pkl")
 FEATURES_PATH = os.getenv("FEATURES_PATH", "model/features.json")

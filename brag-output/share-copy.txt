@@ -1,0 +1,1 @@
+I built Sentinel-AI: a production ML model that watches itself for drift, retrains itself, and ships the new model only if it passes four validation gates. If the Challenger is better on average but worse at JFK, it gets rejected, and you can ask the built-in AI assistant exactly why. LightGBM + MLflow + FastAPI + RAG, 800+ tests, live on AWS → github.com/mohvijayjain/Sentinel-AI

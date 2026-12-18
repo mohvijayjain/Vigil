@@ -391,7 +391,7 @@ def log_baseline_model():
         version,
     )
 
-    mlflow_logger.set_champions(
+    mlflow_logger.set_champion(
         model_name=MODEL_NAME,
         model_version=version,
     )

@@ -233,3 +233,97 @@ def test_health_reports_not_loaded_without_state(serving_app):
 
     assert response.status_code == 200
     assert response.json() == {"status": "model not loaded", "model_loaded": False}
+
+
+def test_champion_refresh_across_routes(serving_app, serving_artifacts, monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    from src.serving import config, model_loader
+    from src.monitoring import upload_monitoring
+
+    app = serving_app.app
+    registry = Mock()
+    target = SimpleNamespace(version="2", run_id="run2")
+    registry.get_model_version_by_alias.return_value = target
+    registry.get_run.return_value.data.metrics = {"rmse": 42.0}
+    model = FixedModel()
+    model.feature_name_ = model_loader.FEATURES
+    download = Mock(return_value=model)
+    monkeypatch.setattr(config, "MLFLOW_TRACKING_URI", "http://registry.invalid")
+    monkeypatch.setattr(model_loader, "registry_client", lambda: registry)
+    monkeypatch.setattr(model_loader, "load_version", download)
+    monitor = Mock(return_value={"action": "WAIT"})
+    monkeypatch.setattr(upload_monitoring, "run_uploaded_dataset", monitor)
+    serving_artifacts["MODEL_PATH"].unlink()
+
+    with TestClient(app) as client:
+        registry.get_model_version_by_alias.assert_called_once_with(
+            model_loader.MLFLOW_REGISTERED_MODEL_NAME, "Champion"
+        )
+        model_loader.refresh_champion(app)
+        download.assert_called_once_with(
+            f"models:/{model_loader.MLFLOW_REGISTERED_MODEL_NAME}/2"
+        )
+        previous = model_loader.serving_model(app)
+        target.version, target.run_id = "3", "run3"
+        promoted = FixedModel()
+        promoted.feature_name_ = model_loader.FEATURES
+        download.return_value = promoted
+        model_loader.refresh_champion(app)
+        assert previous.model is model and previous.model_version == "2"
+        info = client.get("/model/info", headers=AUTH).json()
+        assert info["model_version"] == "3"
+        assert info["metrics"] == {"rmse": 42.0}
+        registry.get_run.assert_called_with("run3")
+        response = client.post("/predict", json=PAYLOAD, headers=AUTH)
+        assert response.json()["model_version"] == "3"
+        assert promoted.seen_columns == [f.lower() for f in promoted.feature_name_]
+        response = client.post("/monitoring/run", headers=AUTH,
+                               files={"file": ("check.csv", b"a,b")})
+        assert response.status_code == 200
+        assert monitor.call_args.kwargs["model"] is promoted
+
+        target.version = "4"
+        download.return_value = SimpleNamespace(feature_name_=["bad"])
+        model_loader.refresh_champion(app)
+        assert model_loader.serving_model(app).model is promoted
+        download.side_effect = OSError()
+        model_loader.refresh_champion(app)
+        assert model_loader.serving_model(app).model is promoted
+        download.side_effect = None
+        download.return_value = model
+        target.version, target.run_id = "2", "run2"
+        model_loader.refresh_champion(app)
+        assert model_loader.serving_model(app).model is model
+
+
+def test_poll_recovers_from_registry_outage(serving_app, serving_artifacts, monkeypatch):
+    from threading import Event
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    from src.serving import config, model_loader
+
+    registry = Mock()
+    recovered = Event()
+    target = SimpleNamespace(version="1", run_id="run1")
+    registry.get_model_version_by_alias.side_effect = [OSError(), target, target]
+    registry.get_run.return_value.data.metrics = {}
+    model = FixedModel()
+    model.feature_name_ = model_loader.FEATURES
+    monkeypatch.setattr(config, "MLFLOW_TRACKING_URI", "http://registry.invalid")
+    monkeypatch.setattr(config, "CHAMPION_POLL_SECONDS", 0.02)
+    monkeypatch.setattr(model_loader, "registry_client", lambda: registry)
+    monkeypatch.setattr(model_loader, "load_version", lambda uri: model)
+    refresh = model_loader.refresh_champion
+
+    def poll(app):
+        refresh(app)
+        if model_loader.serving_model(app).model is model:
+            recovered.set()
+
+    from src.serving import lifespan
+    monkeypatch.setattr(lifespan, "refresh_champion", poll)
+    with TestClient(serving_app.app) as client:
+        assert serving_app.app.state.model_version == "v1"
+        assert recovered.wait(3)
+        assert client.get("/model/info", headers=AUTH).json()["model_version"] == "1"

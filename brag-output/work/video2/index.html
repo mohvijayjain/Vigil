@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Sentinel-AI walkthrough</title>
+<link rel="stylesheet" href="./main.css" />
+</head>
+<body>
+<div id="stage">
+
+  <!-- A · HOOK -->
+  <section class="scene" id="sA">
+    <div class="absolute left-[56px] top-[44px]">
+      <h1 id="a1" class="text-[46px] font-semibold leading-[1.1]">Your model is drifting.</h1>
+      <h1 id="a2" class="text-[46px] font-semibold leading-[1.1] text-accent">Nobody's watching.</h1>
+    </div>
+    <section id="acard" class="absolute left-[56px] top-[188px] w-[848px] rounded-md border border-line bg-surface">
+      <div class="flex items-baseline justify-between gap-3 px-5 pt-4">
+        <h2 class="text-[15px] font-semibold">Drift score over time</h2>
+        <span class="text-xs text-muted">Weighted overall, 0 to 1</span>
+      </div>
+      <div class="px-5 pb-4 pt-3">
+        <svg viewBox="0 0 808 250" width="808" height="250" class="block">
+          <rect x="0" y="10" width="700" height="50" fill="#fee4e2"/>
+          <rect x="0" y="60" width="700" height="50" fill="#ffedd5"/>
+          <rect x="0" y="110" width="700" height="50" fill="#fef3c7"/>
+          <rect x="0" y="160" width="700" height="50" fill="#dcfce7"/>
+          <g font-family="IBM Plex Sans" font-size="11.5" font-weight="600" letter-spacing=".04em">
+            <text x="712" y="39" fill="#b42318">RETRAIN</text><text x="712" y="89" fill="#c2410c">ALERT</text>
+            <text x="712" y="139" fill="#a16207">MONITOR</text><text x="712" y="189" fill="#15803d">WAIT</text>
+          </g>
+          <g font-family="IBM Plex Sans" font-size="11" fill="#a39e93">
+            <text x="20" y="232" text-anchor="middle">Jan</text><text x="152" y="232" text-anchor="middle">Feb</text>
+            <text x="284" y="232" text-anchor="middle">Mar</text><text x="416" y="232" text-anchor="middle">Apr</text>
+            <text x="548" y="232" text-anchor="middle">May</text><text x="680" y="232" text-anchor="middle">Jun</text>
+          </g>
+          <path id="aline" d="" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="adot" r="6" fill="#0f766e" stroke="#fff" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <span id="abadge" class="absolute right-[150px] top-[50px] inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-sans font-semibold leading-[1.45] tracking-wide px-3 py-1 text-[13px] bg-critical-soft text-critical border border-critical/30 shadow-sm"><span class="size-1.5 rounded-full bg-current"></span>RETRAIN</span>
+    </section>
+  </section>
+
+  <!-- B · REVEAL -->
+  <section class="scene" id="sB">
+    <div id="bwrap" class="flex h-full flex-col items-center justify-center text-center">
+      <div id="blogo" class="flex items-center gap-4">
+        <span class="grid size-[64px] place-items-center rounded-full bg-accent text-white shadow-md">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path id="bcheck" d="m9 12 2 2 4-4" pathLength="1" stroke-dasharray="1"/></svg>
+        </span>
+        <span class="font-serif text-[54px] font-semibold">Sentinel-AI</span>
+      </div>
+      <p id="beyebrow" class="mt-7 text-[14px] font-semibold uppercase tracking-[0.14em] text-accent">Self-healing ML pipeline</p>
+      <h1 id="bhead" class="mt-3 max-w-[760px] text-[38px] font-semibold leading-[1.15]">A production model that notices drift and repairs itself.</h1>
+      <p id="bsub" class="mt-4 text-[15px] text-muted">LightGBM model predicting NYC taxi trip duration · built end to end, from model to cloud</p>
+    </div>
+  </section>
+
+  <!-- C · LOOP -->
+  <section class="scene" id="sC">
+    <div id="ctitle" class="absolute left-[56px] top-[64px]">
+      <p class="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">How it works</p>
+      <h2 class="mt-2 text-[40px] font-semibold leading-[1.1]">One loop, five steps.</h2>
+    </div>
+    <ol class="absolute left-[56px] top-[200px] grid w-[848px] grid-cols-5 gap-3">
+      <li class="cstep flex flex-col rounded-md border border-line bg-surface p-4 h-[200px]"><span class="tabular text-[12px] font-semibold text-accent">STEP 1</span><h3 class="mt-1 text-[19px] font-semibold">Serve</h3><p class="mt-1.5 text-[13px] text-muted">FastAPI serves the Champion model and logs every prediction.</p></li>
+      <li class="cstep flex flex-col rounded-md border border-line bg-surface p-4 h-[200px]"><span class="tabular text-[12px] font-semibold text-accent">STEP 2</span><h3 class="mt-1 text-[19px] font-semibold">Monitor</h3><p class="mt-1.5 text-[13px] text-muted">Each new month of data is checked by three drift detectors.</p></li>
+      <li class="cstep flex flex-col rounded-md border border-line bg-surface p-4 h-[200px]"><span class="tabular text-[12px] font-semibold text-accent">STEP 3</span><h3 class="mt-1 text-[19px] font-semibold">Decide</h3><p class="mt-1.5 text-[13px] text-muted">One weighted score maps to WAIT, MONITOR, ALERT or RETRAIN.</p></li>
+      <li class="cstep flex flex-col rounded-md border border-line bg-surface p-4 h-[200px]"><span class="tabular text-[12px] font-semibold text-accent">STEP 4</span><h3 class="mt-1 text-[19px] font-semibold">Heal</h3><p class="mt-1.5 text-[13px] text-muted">A Challenger is trained and must pass every validation gate.</p></li>
+      <li class="cstep flex flex-col rounded-md border border-line bg-surface p-4 h-[200px]"><span class="tabular text-[12px] font-semibold text-accent">STEP 5</span><h3 class="mt-1 text-[19px] font-semibold">Explain</h3><p class="mt-1.5 text-[13px] text-muted">A RAG assistant explains each decision from the record.</p></li>
+    </ol>
+    <div id="cprog" class="absolute left-[56px] top-[420px] h-[3px] rounded-full bg-accent" style="width:0"></div>
+    <p id="cloop" class="absolute left-[56px] top-[436px] text-[14px] font-medium text-muted">↻ Then it starts again with next month's data. No human in the loop, but every step is visible.</p>
+  </section>
+
+  <!-- APP (shared by all real-app scenes) -->
+  <section class="scene" id="sApp">
+    <div id="capwrap" class="absolute left-[56px] top-[28px] w-[848px]">
+      <p id="capeye" class="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent"></p>
+      <h2 id="captitle" class="mt-1 text-[27px] font-semibold leading-[1.15]"></h2>
+    </div>
+    <div class="win">
+      <div class="winbar"><i></i><i></i><i></i>
+        <span id="winpath" class="mx-auto rounded-full bg-page px-3 py-[2px] text-[10.5px] text-muted"></span>
+      </div>
+      <div class="vp" id="vp">
+        <img id="imgA" alt="" /><img id="imgB" alt="" />
+        <div class="ring" id="ring"></div>
+        <span class="ringlabel" id="ringlabel"></span>
+        <div id="ripple"></div>
+        <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.6 1.3 3.9 7.6-2.8 1.4-3.9-7.6L4 18.5z" fill="#1c1917" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- I · GATES -->
+  <section class="scene" id="sI">
+    <div id="ileft" class="absolute left-[56px] top-[150px] w-[350px]">
+      <p class="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">Step 4 · Heal</p>
+      <h2 class="mt-3 text-[40px] font-semibold leading-[1.1]">Retrains itself.</h2>
+      <h2 class="text-[40px] font-semibold leading-[1.1] text-accent">Ships only if every gate passes.</h2>
+    </div>
+    <div class="absolute left-[450px] top-[44px] w-[454px] space-y-3">
+      <section id="icard" class="rounded-md border border-line bg-surface">
+        <div class="flex items-baseline justify-between gap-3 px-5 pt-4"><h2 class="text-[15px] font-semibold">Validation gates</h2><span class="text-xs text-muted">All four must pass</span></div>
+        <div class="px-5 pb-5 pt-3">
+          <ol class="space-y-3">
+            <li class="igate flex items-start gap-3"><span class="tabular grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-strong">1</span><div class="flex-1"><div class="font-medium">Frozen test metrics</div><div class="text-[13px] text-muted">RMSE at least 1% better, MAE and R² no worse.</div></div><span class="imark grid size-6 shrink-0 place-items-center rounded-full bg-good-soft text-good"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></li>
+            <li class="igate flex items-start gap-3"><span class="tabular grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-strong">2</span><div class="flex-1"><div class="font-medium">Bootstrap</div><div class="text-[13px] text-muted">The improvement must hold under resampling.</div></div><span class="imark grid size-6 shrink-0 place-items-center rounded-full bg-good-soft text-good"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></li>
+            <li class="igate flex items-start gap-3"><span class="tabular grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-strong">3</span><div class="flex-1"><div class="font-medium">Segment</div><div class="text-[13px] text-muted">JFK, LaGuardia, Newark: none over 10% worse.</div></div><span class="imark grid size-6 shrink-0 place-items-center rounded-full bg-critical-soft text-critical"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></li>
+            <li class="igate flex items-start gap-3"><span class="tabular grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-strong">4</span><div class="flex-1"><div class="font-medium">Recent data</div><div class="text-[13px] text-muted">Latest month within 10% of its own test error.</div></div><span class="imark grid size-6 shrink-0 place-items-center rounded-full bg-good-soft text-good"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></li>
+          </ol>
+        </div>
+      </section>
+      <div id="istat" class="rounded-md border border-line border-t-[3px] border-t-accent bg-surface px-5 py-4">
+        <div class="text-[13px] font-medium text-muted">Challenger decision</div>
+        <div class="tabular mt-1.5 flex min-h-9 flex-wrap items-center gap-2.5 text-[27px] font-semibold leading-9 tracking-tight">
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-sans font-semibold leading-[1.45] tracking-wide px-3 py-1 text-[13px] bg-critical-soft text-critical"><span class="size-1.5 rounded-full bg-current"></span>REJECTED</span>
+          <span class="text-[13px] font-normal tracking-normal text-muted">Better on average, worse at JFK. Champion stays.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- M · NUMBERS -->
+  <section class="scene" id="sM">
+    <div id="mtitle" class="absolute left-[56px] top-[56px]">
+      <p class="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-accent">Under the hood</p>
+      <h2 class="mt-2 text-[40px] font-semibold leading-[1.1]">Built like production.</h2>
+    </div>
+    <div class="absolute left-[56px] top-[178px] grid w-[848px] grid-cols-3 gap-4">
+      <div class="mtile rounded-md border border-line border-t-[3px] border-t-accent bg-surface px-5 py-4"><div class="text-[13px] font-medium text-muted">Drift detectors</div><div class="tabular mt-1.5 text-[34px] font-semibold leading-10 tracking-tight" data-n="3">3</div><div class="mt-1 text-[13px] text-muted">Statistical, SHAP and prediction</div></div>
+      <div class="mtile rounded-md border border-line border-t-[3px] border-t-accent bg-surface px-5 py-4"><div class="text-[13px] font-medium text-muted">Validation gates</div><div class="tabular mt-1.5 text-[34px] font-semibold leading-10 tracking-tight" data-n="4">4</div><div class="mt-1 text-[13px] text-muted">Before any model is promoted</div></div>
+      <div class="mtile rounded-md border border-line border-t-[3px] border-t-accent bg-surface px-5 py-4"><div class="text-[13px] font-medium text-muted">Baseline accuracy</div><div class="tabular mt-1.5 text-[34px] font-semibold leading-10 tracking-tight">R² <span data-n="0.86" data-d="2">0.86</span></div><div class="mt-1 text-[13px] text-muted">RMSE ≈ 336 s on NYC taxi trips</div></div>
+      <div class="mtile rounded-md border border-line border-t-[3px] border-t-accent bg-surface px-5 py-4"><div class="text-[13px] font-medium text-muted">Automated tests</div><div class="tabular mt-1.5 text-[34px] font-semibold leading-10 tracking-tight"><span data-n="800">800</span>+</div><div class="mt-1 text-[13px] text-muted">Run without external services</div></div>
+      <div class="mtile rounded-md border border-line border-t-[3px] border-t-accent bg-surface px-5 py-4"><div class="text-[13px] font-medium text-muted">API endpoints</div><div class="tabular mt-1.5 text-[34px] font-semibold leading-10 tracking-tight" data-n="13">13</div><div class="mt-1 text-[13px] text-muted">API key on all but /health</div></div>
+      <div class="mtile rounded-md border border-line border-t-[3px] border-t-accent bg-surface px-5 py-4"><div class="text-[13px] font-medium text-muted">Deployment</div><div class="mt-1.5 text-[34px] font-semibold leading-10 tracking-tight">AWS EC2</div><div class="mt-1 text-[13px] text-muted">Docker Compose · Caddy HTTPS</div></div>
+    </div>
+  </section>
+
+  <!-- N · OUTRO -->
+  <section class="scene" id="sN">
+    <div class="flex h-full flex-col items-center justify-center text-center">
+      <div id="nlogo" class="flex items-center gap-4">
+        <span class="grid size-[56px] place-items-center rounded-full bg-accent text-white shadow-md">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span class="font-serif text-[48px] font-semibold">Sentinel-AI</span>
+      </div>
+      <h2 id="ntag" class="mt-5 text-[30px] font-semibold">Detect. Decide. Retrain. <span class="text-accent">Explain.</span></h2>
+      <div id="nchips" class="mt-6 flex max-w-[760px] flex-wrap justify-center gap-2">
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">LightGBM</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">SHAP</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">MLflow</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">FastAPI</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">PostgreSQL</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">ChromaDB</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">React + TypeScript</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">Docker</span>
+        <span class="chip border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium">AWS</span>
+      </div>
+      <p id="nurl" class="mt-7 inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-[15px] font-semibold text-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+        github.com/mohvijayjain/Sentinel-AI
+      </p>
+      <p id="nnote" class="mt-4 text-[12px] text-faint">Run data in this video is example data.</p>
+    </div>
+  </section>
+
+</div>
+<script type="module" src="./video.js"></script>
+</body>
+</html>

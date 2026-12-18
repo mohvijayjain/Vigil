@@ -1,0 +1,14 @@
+SHORT (for a portfolio card or LinkedIn post)
+Sentinel-AI is a self-healing ML pipeline. A LightGBM model predicts NYC taxi trip durations, three detectors watch production data for drift, and when drift crosses the RETRAIN threshold it trains a Challenger. The Challenger ships only if it passes four validation gates; a RAG assistant explains every decision from the recorded facts. Built end to end: FastAPI, MLflow, PostgreSQL, ChromaDB, React + TypeScript, Docker Compose on AWS EC2, 800+ automated tests.
+
+PROJECT DESCRIPTION (for a portfolio page, under the video)
+Problem: ML models degrade silently when real-world data changes, and retraining by hand is slow and risky.
+What I built: a closed MLOps loop (Serve → Monitor → Decide → Heal → Explain).
+- Serve: FastAPI serves the MLflow "Champion" model; every prediction is logged to PostgreSQL.
+- Monitor: upload a month of NYC TLC data; statistical (PSI/KS/JS), SHAP and prediction-drift detectors compare it with the reference data.
+- Decide: a weighted score (0.4 / 0.3 / 0.3) maps to WAIT, MONITOR, ALERT or RETRAIN.
+- Heal: a Challenger must pass metric, bootstrap, segment (JFK / LaGuardia / Newark) and recent-data gates before replacing the Champion.
+- Explain: monitoring runs and retraining events are indexed in ChromaDB; a RAG assistant answers "why" questions with cited sources.
+Engineering: API-key auth, CORS allowlist, a Stop button that saves nothing mid-run, 800+ tests, Docker Compose + Caddy HTTPS on AWS EC2, React + TypeScript dashboard.
+Code: github.com/mohvijayjain/Sentinel-AI
+(Run data shown in the video is example data.)
