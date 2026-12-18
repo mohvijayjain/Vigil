@@ -76,7 +76,7 @@ On `RETRAIN`, the orchestrator trains a **Challenger** on fresh data and compare
 1. **Metric gate:** RMSE at least 1% better than the Champion, with MAE no worse and R² no worse.
 2. **Bootstrap gate:** the RMSE improvement must hold up under bootstrap resampling, not just be luck on one test sample.
 3. **Segment gate:** no important segment (top pickup zones, JFK, LaGuardia, Newark) may get more than 10% worse, so a better average can't hide a broken airport segment.
-4. **Recent-data gate:** on the most recent month, the Challenger may not be more than 10% worse than the Champion.
+4. **Recent-data gate:** on the most recent month, the Challenger's error may not be more than 10% above its own error on the frozen test set.
 
 If all gates pass, the MLflow `Champion` alias moves to the new version (**promote**). If any gate fails, the Challenger is **rejected** and production stays untouched. Either way, the full result and the reasons are written to `retraining_events`.
 
@@ -302,6 +302,8 @@ tests/          pytest suite
 ## Deploy
 
 See [deploy/README.md](deploy/README.md) for the AWS EC2 setup (Caddy HTTPS, data migration) [web/README.md](web/README.md) for the React UI, and [frontend/README.md](frontend/README.md) for the Streamlit UI.
+
+New to the project? [DOCUMENTATION.md](DOCUMENTATION.md) explains everything in simple words.
 
 ## License
 

@@ -44,7 +44,7 @@ const GATES = [
   { name: 'Metric gate', text: 'RMSE at least 1% better than the Champion, with MAE and R² no worse, on a frozen test set.' },
   { name: 'Bootstrap gate', text: 'The RMSE improvement must hold under bootstrap resampling, not just on one sample.' },
   { name: 'Segment gate', text: 'No key segment (busiest pickup zones, JFK, LaGuardia, Newark) may get more than 10% worse.' },
-  { name: 'Recent-data gate', text: 'On the most recent month, the Challenger may not be more than 10% worse.' },
+  { name: 'Recent-data gate', text: 'On the most recent month, the Challenger error may not be more than 10% above its own test error.' },
 ]
 
 const BUILT = [

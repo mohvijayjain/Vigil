@@ -7,7 +7,7 @@ const GATES = [
   { name: 'Frozen test metrics', text: 'Challenger vs Champion RMSE, MAE and R² on the frozen hold-out test set. RMSE must improve by at least 1%.' },
   { name: 'Bootstrap', text: 'Paired bootstrap resampling: the RMSE difference must be statistically significant.' },
   { name: 'Segment', text: 'Per-segment error (busiest pickup zones, JFK, LaGuardia, Newark) must not get more than 10% worse.' },
-  { name: 'Recent data', text: 'On the most recent labelled month, the Challenger must not be more than 10% worse.' },
+  { name: 'Recent data', text: 'On the most recent labelled month, the Challenger error must not be more than 10% above its own frozen-test error.' },
 ]
 
 export function Retraining() {
