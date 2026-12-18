@@ -1,6 +1,6 @@
-# 🛡️ Sentinel-AI
+# 🛡️ Vigil
 
-**A self-healing ML pipeline.** Sentinel-AI serves a LightGBM model that predicts NYC taxi trip duration. It watches production data for drift, decides on its own when the model needs retraining, retrains it, and promotes the new model only if it passes strict validation gates. An AI assistant (RAG) explains every decision in plain English.
+**A self-healing ML pipeline.** Vigil serves a LightGBM model that predicts NYC taxi trip duration. It watches production data for drift, decides on its own when the model needs retraining, retrains it, and promotes the new model only if it passes strict validation gates. An AI assistant (RAG) explains every decision in plain English.
 
 **🚀 Live demo:** [13-238-147-44.sslip.io](https://13-238-147-44.sslip.io/) (React UI, online when the backend is running) · [Streamlit UI](https://mohvijayjain-sentinel-ai-frontendapp-1pecn3.streamlit.app/) (always online)
 
@@ -26,7 +26,7 @@
 
 ML models degrade silently. The world changes (new routes, new pricing, holidays, an airport closure), the input data starts to look different from the training data, and predictions get worse, often without anyone noticing. In most teams, someone has to spot this, retrain by hand, and decide whether the new model is really better.
 
-Sentinel-AI automates that loop: **detect drift → decide → retrain → validate → promote or reject → explain**, with a human able to see and question every step.
+Vigil automates that loop: **detect drift → decide → retrain → validate → promote or reject → explain**, with a human able to see and question every step.
 
 ### 2. The model
 

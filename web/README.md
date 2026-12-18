@@ -1,6 +1,6 @@
-# Sentinel-AI web UI (React + TypeScript)
+# Vigil web UI (React + TypeScript)
 
-The new interface for Sentinel-AI. It talks only to the existing FastAPI
+The new interface for Vigil. It talks only to the existing FastAPI
 backend; the Streamlit app in `frontend/` keeps working alongside it.
 
 ## Run it locally

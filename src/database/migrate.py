@@ -1,5 +1,5 @@
 """
-Minimal schema migration runner for Sentinel-AI.
+Minimal schema migration runner for Vigil.
 
 Usage (from the repository root):
 
@@ -290,7 +290,7 @@ def run_migrations(
 def main(argv=None) -> int:
 
     parser = argparse.ArgumentParser(
-        description="Apply pending Sentinel-AI schema migrations."
+        description="Apply pending Vigil schema migrations."
     )
     parser.add_argument(
         "--database-url",

@@ -1,7 +1,7 @@
 """
 Frontend settings, read server-side from the environment.
 
-SENTINEL_API_URL  base URL of the running Sentinel-AI FastAPI service.
+SENTINEL_API_URL  base URL of the running Vigil FastAPI service.
 SENTINEL_API_KEY  the API's X-API-Key. Required for every data endpoint;
                   it stays in this Streamlit process and is never rendered.
 

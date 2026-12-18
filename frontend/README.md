@@ -1,6 +1,6 @@
-# Sentinel-AI Monitoring UI
+# Vigil Monitoring UI
 
-A small Streamlit dashboard over the **existing** Sentinel-AI FastAPI service:
+A small Streamlit dashboard over the **existing** Vigil FastAPI service:
 
 **Monitor → detect drift → decide → retrain → train a Challenger → validate → promote or reject → explain with AI**
 
@@ -12,7 +12,7 @@ The UI is HTTP-only: it never touches PostgreSQL, MLflow or ChromaDB. Every valu
 | Monitoring | Overall score and action, detector scores, latest PSI per feature, drift over time | `/monitoring/latest`, `/monitoring/feature-scores`, `/monitoring/history` |
 | Retraining | Latest Champion vs Challenger result, the final decision, validation gates, event history | `/monitoring/retraining-events` |
 | Predictions | Recent served predictions | `/monitoring/prediction-logs` |
-| AI Assistant | Questions answered from Sentinel's own records (RAG) | `POST /chat` |
+| AI Assistant | Questions answered from Vigil's own records (RAG) | `POST /chat` |
 | Sidebar | Backend connected or offline | `/health` (public) |
 
 ## Setup

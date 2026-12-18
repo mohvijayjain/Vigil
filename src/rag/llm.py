@@ -128,7 +128,7 @@ def _complete(client, question: str, context: str) -> str:
             {
                 "role": "system",
                 "content": (
-                    "You are Sentinel-AI's AI assistant. "
+                    "You are Vigil's AI assistant. "
                     "Answer using only the provided context. "
                     "If the context does not contain the answer, "
                     "say that the information is unavailable. "
@@ -157,7 +157,7 @@ if __name__ == "__main__":
     answer = generate_answer(
         question="वर्तमान ड्रिफ्ट स्थिति क्या है?",
         context=(
-            'Sentinel-AI drift monitoring report: '
+            'Vigil drift monitoring report: '
             '{"statistical_score": 0, '
             '"shap_score": 0, '
             '"prediction_score": 0, '

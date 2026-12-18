@@ -153,7 +153,7 @@ def run_drift_detection(
     checkpoint = checkpoint or (lambda: None)
 
     print("=" * 70)
-    print(" Sentinel-AI - Drift Detection Runner")
+    print(" Vigil - Drift Detection Runner")
     print("=" * 70)
 
     # --------------------------------------------------------

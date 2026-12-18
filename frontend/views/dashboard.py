@@ -8,7 +8,7 @@ from components.ui import (
 )
 
 
-st.markdown("# 🛡 Sentinel-AI")
+st.markdown("# 🛡 Vigil")
 st.caption("Self-Healing ML Model Monitoring & Retraining Platform")
 st.markdown(
     "<div class='sentinel-flow'>MONITOR → DETECT DRIFT → DECIDE → RETRAIN → "

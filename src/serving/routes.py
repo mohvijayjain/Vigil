@@ -14,7 +14,7 @@ router = APIRouter()
 @router.get("/")
 def root():
     return {
-        "title": "Sentinel AI",
+        "title": "Vigil",
         "description":"Autonomous MLOps Platform — Trip Duration Predictor",
         "version": "1.0.0",
         "endpoints": {

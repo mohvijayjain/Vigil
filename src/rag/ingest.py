@@ -1,7 +1,7 @@
 # src/rag/ingest.py
 
 """
-Sentinel-AI RAG ingestion pipeline.
+Vigil RAG ingestion pipeline.
 
 Flow:
     documents.py
@@ -22,7 +22,7 @@ from src.rag.chroma_store import ChromaStore
 
 
 def ingest() -> None:
-    """Build/update the Sentinel-AI RAG knowledge base."""
+    """Build/update the Vigil RAG knowledge base."""
 
     # --------------------------------------------------------
     # 1. Load project documents

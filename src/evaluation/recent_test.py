@@ -15,7 +15,7 @@ Important:
     Champion recent-vs-frozen degradation is recorded only as
     contextual information and does NOT affect the gate decision.
 
-Current Sentinel-AI interpretation:
+Current Vigil interpretation:
     The April 2026 completed-trip dataset is the current
     drift-month validation set.
 """

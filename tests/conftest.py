@@ -1,5 +1,5 @@
 """
-Shared test setup for the Sentinel-AI drift scoring suite.
+Shared test setup for the Vigil drift scoring suite.
 
 drift_scorer imports, at module top, three modules that drag in live
 infrastructure on import (DB engine, NVIDIA/OpenAI embedding client that

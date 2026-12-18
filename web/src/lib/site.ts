@@ -6,8 +6,8 @@
  */
 export function requestDemoByEmail() {
   const address = ['mohvijayjain12', 'gmail.com'].join('@')
-  const subject = encodeURIComponent('Sentinel-AI live demo request')
-  const body = encodeURIComponent('Hi, I would like to see the Sentinel-AI live demo. Could you start the backend?')
+  const subject = encodeURIComponent('Vigil live demo request')
+  const body = encodeURIComponent('Hi, I would like to see the Vigil live demo. Could you start the backend?')
   window.location.href = `mailto:${address}?subject=${subject}&body=${body}`
 }
 

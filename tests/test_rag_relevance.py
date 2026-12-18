@@ -2,7 +2,7 @@
 Phase 2.5: RAG retrieval reliability (src/rag/rag.py, src/rag/config.py).
 
 Before: every retrieved document (top_k, any distance) went to the LLM,
-so an off-topic question still received unrelated Sentinel context.
+so an off-topic question still received unrelated Vigil context.
 Now results whose cosine DISTANCE is above RAG_MAX_DISTANCE (default
 0.85; smaller = more relevant) are dropped, identical documents are kept
 once, and each context block carries its source id. With nothing relevant
@@ -26,14 +26,14 @@ import pytest
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 
 UNAVAILABLE = ("The requested information is not available "
-               "in the Sentinel-AI knowledge base.")
+               "in the Vigil knowledge base.")
 
 DOCS = {
-    "monitoring_run:7": "Sentinel-AI Monitoring Run 7.\nRecommended action: WAIT.",
-    "monitoring_run:8": "Sentinel-AI Monitoring Run 8.\nRecommended action: WAIT.",
-    "monitoring_run:9": "Sentinel-AI Monitoring Run 9.\nOverall drift score: 0.000.",
-    "sentinel_chunk_0": "Sentinel-AI drift monitoring report: {\"action\": \"WAIT\"}.",
-    "retraining_event:2": "Sentinel-AI Retraining Event 2.\nPromotion decision: REJECTED.",
+    "monitoring_run:7": "Vigil Monitoring Run 7.\nRecommended action: WAIT.",
+    "monitoring_run:8": "Vigil Monitoring Run 8.\nRecommended action: WAIT.",
+    "monitoring_run:9": "Vigil Monitoring Run 9.\nOverall drift score: 0.000.",
+    "sentinel_chunk_0": "Vigil drift monitoring report: {\"action\": \"WAIT\"}.",
+    "retraining_event:2": "Vigil Retraining Event 2.\nPromotion decision: REJECTED.",
 }
 
 SOURCES = {

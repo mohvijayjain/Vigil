@@ -7,7 +7,7 @@ from .model_loader import load_model
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Starting sentinel_AI")
+    logger.info("Starting Vigil")
     # Fail fast: never serve without a configured API key
     require_api_key()
     load_model(app)

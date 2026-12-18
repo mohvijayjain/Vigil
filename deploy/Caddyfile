@@ -1,4 +1,4 @@
-# Public HTTPS entry point for Sentinel-AI: the React UI and the API.
+# Public HTTPS entry point for Vigil: the React UI and the API.
 # SITE_ADDRESS comes from .env (e.g. 13-201-5-20.sslip.io or api.example.com);
 # Caddy obtains and renews the certificate automatically.
 

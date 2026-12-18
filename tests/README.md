@@ -1,6 +1,6 @@
 # Drift scoring test suite
 
-Tests for Sentinel-AI's drift severity and scoring logic.
+Tests for Vigil's drift severity and scoring logic.
 
 ## Running
 

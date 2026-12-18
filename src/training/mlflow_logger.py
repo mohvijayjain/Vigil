@@ -92,7 +92,7 @@ class MLflowLogger:
         This intentionally uses the classic:
             runs:/<run_id>/model
 
-        URI because the Sentinel-AI promotion pipeline
+        URI because the Vigil promotion pipeline
         loads the exact model artifact from the run.
         """
 

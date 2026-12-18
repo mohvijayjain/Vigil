@@ -299,7 +299,7 @@ if __name__ == "__main__":
 
 
     print("="*60)
-    print(" Sentinel AI — Prediction Drift Detection")
+    print(" Vigil — Prediction Drift Detection")
     print("="*60)
 
 

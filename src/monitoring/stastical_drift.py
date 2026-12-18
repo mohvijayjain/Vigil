@@ -247,7 +247,7 @@ def run_statistical_drift(reference, current):
 # ── Main ───────────────────────────────────────────────
 if __name__ == "__main__":
     print("=" * 60)
-    print("  🛡️  Sentinel AI — Statistical Drift Detection")
+    print("  🛡️  Vigil — Statistical Drift Detection")
     print("=" * 60)
 
     reference_data, current_data = load_data()

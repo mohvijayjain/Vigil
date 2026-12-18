@@ -1,5 +1,5 @@
 """
-The only module that talks to the Sentinel-AI API.
+The only module that talks to the Vigil API.
 
 Every call returns an ApiResult: either data, or a typed error the pages
 render (offline, not authenticated, endpoint missing, timeout, ...).

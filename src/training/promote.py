@@ -252,7 +252,7 @@ def load_recent_test() -> pd.DataFrame:
     """
     Load and preprocess the latest labeled recent-test dataset.
 
-    For the current Sentinel-AI milestone, this is the April 2026
+    For the current Vigil milestone, this is the April 2026
     drift-month dataset. It is completed-trip data, so trip_duration
     labels are available.
     """
@@ -740,7 +740,7 @@ def main(
 ) -> dict:
 
     logger.info("=" * 70)
-    logger.info("SENTINEL-AI MODEL PROMOTION")
+    logger.info("VIGIL MODEL PROMOTION")
     logger.info("=" * 70)
 
     logger.info(

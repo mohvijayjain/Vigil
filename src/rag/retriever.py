@@ -1,7 +1,7 @@
 # src/rag/retriever.py
 
 """
-Retrieval layer for Sentinel-AI RAG.
+Retrieval layer for Vigil RAG.
 
 Responsibilities:
     1. Convert user query into an embedding.
@@ -23,7 +23,7 @@ from src.rag.chroma_store import ChromaStore
 class RAGRetriever:
     """
     Handles query embedding and similarity retrieval
-    from the Sentinel-AI ChromaDB knowledge base.
+    from the Vigil ChromaDB knowledge base.
     """
 
     def __init__(

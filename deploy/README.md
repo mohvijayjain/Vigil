@@ -1,4 +1,4 @@
-# Deploy Sentinel-AI on AWS (one EC2 instance)
+# Deploy Vigil on AWS (one EC2 instance)
 
 The existing Docker Compose stack (API, PostgreSQL, MLflow) runs on one EC2 instance, with **Caddy** in front providing automatic HTTPS. Caddy also serves the React UI (`web/`) at `https://<your-address>/`. The Streamlit Cloud UI can talk to the same address.
 

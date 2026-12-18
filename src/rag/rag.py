@@ -1,7 +1,7 @@
 # src/rag/rag.py
 
 """
-Complete Sentinel-AI RAG pipeline.
+Complete Vigil RAG pipeline.
 
 Flow:
     User Question
@@ -140,7 +140,7 @@ def ask(
     if not context:
         return (
             "The requested information is not available "
-            "in the Sentinel-AI knowledge base."
+            "in the Vigil knowledge base."
         )
 
     # --------------------------------------------------------

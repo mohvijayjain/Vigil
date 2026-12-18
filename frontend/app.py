@@ -1,9 +1,9 @@
 """
-Sentinel-AI monitoring UI.
+Vigil monitoring UI.
 
     streamlit run frontend/app.py
 
-Streamlit -> HTTP -> the running Sentinel-AI FastAPI service. Every data
+Streamlit -> HTTP -> the running Vigil FastAPI service. Every data
 call sends X-API-Key from SENTINEL_API_KEY (server-side only).
 """
 
@@ -14,7 +14,7 @@ from components.ui import clear_cache, fetch
 
 
 st.set_page_config(
-    page_title="Sentinel-AI",
+    page_title="Vigil",
     page_icon="🛡",
     layout="wide",
 )
@@ -58,7 +58,7 @@ navigation = st.navigation(pages, position="hidden")
 
 with st.sidebar:
 
-    st.markdown("### 🛡 SENTINEL-AI")
+    st.markdown("### 🛡 VIGIL")
     st.markdown(
         "<span style='color:#22c55e'>●</span> Production",
         unsafe_allow_html=True,

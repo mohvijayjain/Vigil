@@ -80,7 +80,7 @@ export function Home() {
             A production model that notices drift and repairs itself.
           </h1>
           <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-muted">
-            Sentinel-AI serves a LightGBM model that predicts NYC taxi trip duration. It checks new
+            Vigil serves a LightGBM model that predicts NYC taxi trip duration. It checks new
             production data for drift, decides when the model needs retraining, trains a challenger,
             and promotes it only if it passes every validation gate. An AI assistant explains each
             decision in plain English.
@@ -214,7 +214,7 @@ export function Home() {
         <section>
           <SectionTitle title="Demo video" subtitle="A walkthrough of the full loop." />
           <div className="mt-4 aspect-video overflow-hidden rounded-md border border-line bg-surface">
-            <iframe className="size-full" src={DEMO_VIDEO_URL} title="Sentinel-AI demo video" allowFullScreen />
+            <iframe className="size-full" src={DEMO_VIDEO_URL} title="Vigil demo video" allowFullScreen />
           </div>
         </section>
       )}

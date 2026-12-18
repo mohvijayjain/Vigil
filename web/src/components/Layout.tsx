@@ -31,7 +31,7 @@ export function Layout() {
             <span className="grid size-7 place-items-center rounded-full bg-accent text-white">
               <ShieldCheck className="size-4" aria-hidden />
             </span>
-            <span className="font-serif text-[16px] font-semibold">Sentinel-AI</span>
+            <span className="font-serif text-[16px] font-semibold">Vigil</span>
           </NavLink>
 
           <nav className="flex h-full min-w-0 flex-1 gap-6 overflow-x-auto overflow-y-hidden [scrollbar-width:none]" aria-label="Pages">
@@ -89,7 +89,7 @@ export function Layout() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-2 px-6 py-4 text-[12.5px] text-muted">
-          <span>Sentinel-AI: self-healing ML pipeline</span>
+          <span>Vigil: self-healing ML pipeline</span>
           <span>FastAPI · LightGBM · MLflow · PostgreSQL · ChromaDB · React</span>
         </div>
       </footer>

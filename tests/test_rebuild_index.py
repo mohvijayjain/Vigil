@@ -390,7 +390,7 @@ def test_unreadable_postgres_raises_before_any_chroma_write(rebuild, store):
 def test_rebuild_never_deletes_other_documents(rebuild, store, db):
 
     store.upsert_documents(
-        documents=["Sentinel-AI drift monitoring report: {}."],
+        documents=["Vigil drift monitoring report: {}."],
         embeddings=[fake_vector("drift report")],
         ids=["sentinel_chunk_0"],
         metadatas=[{"source": "reports/drift_summary.json"}],
@@ -477,7 +477,7 @@ def test_monitoring_document_names_the_dataset(updater):
         drifted_features="RatecodeID,PULocationID",
     )
 
-    assert "Sentinel-AI Monitoring Run 13." in document
+    assert "Vigil Monitoring Run 13." in document
     assert ("Dataset: uploaded file yellow_tripdata_2026-06.parquet "
             "(June 2026).") in document
     assert "Run time: 2026-10-12 10:00:00." in document

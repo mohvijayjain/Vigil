@@ -255,7 +255,7 @@ if __name__ == "__main__":
     import os
     
     print("="*60)
-    print(" 🧠 Sentinel AI — SHAP Drift Detection")
+    print(" 🧠 Vigil — SHAP Drift Detection")
     print("="*60)
     
     model = load_model()

@@ -1,7 +1,7 @@
 """
 src/rag/monitoring_updater.py
 
-Index Sentinel-AI monitoring runs into ChromaDB for semantic retrieval.
+Index Vigil monitoring runs into ChromaDB for semantic retrieval.
 
 Design contract
 ---------------
@@ -66,7 +66,7 @@ def build_monitoring_document(
     """
 
     document = (
-        f"Sentinel-AI Monitoring Run {run_id}.\n"
+        f"Vigil Monitoring Run {run_id}.\n"
         f"Statistical drift score: {statistical_score:.3f}.\n"
         f"SHAP drift score: {shap_score:.3f}.\n"
         f"Prediction drift score: {prediction_score:.3f}.\n"
@@ -128,7 +128,7 @@ def build_retraining_document(
     """
 
     document = (
-        f"Sentinel-AI Retraining Event {event_id}.\n"
+        f"Vigil Retraining Event {event_id}.\n"
         f"Triggered at: {triggered_at}.\n"
         f"Triggered reason: {triggered_reason}.\n"
         f"Challenger model RMSE: {_format_rmse(new_model_rmse)}.\n"

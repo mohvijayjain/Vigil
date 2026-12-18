@@ -238,7 +238,7 @@ def load_model_metadata():
 def log_baseline_model():
 
     logger.info("=" * 60)
-    logger.info("SENTINEL-AI BASELINE / CHAMPION BOOTSTRAP")
+    logger.info("VIGIL BASELINE / CHAMPION BOOTSTRAP")
     logger.info("=" * 60)
 
     # --------------------------------------------------------

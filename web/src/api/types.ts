@@ -1,4 +1,4 @@
-// Shapes of the JSON the Sentinel-AI API returns. Field names match the
+// Shapes of the JSON the Vigil API returns. Field names match the
 // API exactly (PostgreSQL column names), so nothing is renamed on the way in.
 
 export type Action = 'WAIT' | 'MONITOR' | 'ALERT' | 'RETRAIN'

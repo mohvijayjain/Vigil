@@ -1,7 +1,7 @@
 """
 src/rag/chunker.py
 
-Text chunking layer for Sentinel-AI RAG.
+Text chunking layer for Vigil RAG.
 
 Responsibilities:
     1. Clean raw text.
@@ -176,13 +176,13 @@ def chunk_documents(
 if __name__ == "__main__":
 
     sample_text = """
-    Sentinel-AI is an ML Model Monitoring and Retraining Platform.
+    Vigil is an ML Model Monitoring and Retraining Platform.
 
     It monitors model performance, detects drift, evaluates
     challenger models, and manages model promotion.
 
     The RAG layer allows users to ask questions about the
-    Sentinel-AI system using natural language.
+    Vigil system using natural language.
     """
 
     chunks = chunk_text(sample_text)

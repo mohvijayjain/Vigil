@@ -15,7 +15,7 @@ from src.api.routes.rag import router as rag_router
 
 
 app = FastAPI(
-    title="Sentinel AI",
+    title="Vigil",
     description="Autonomous MLOps Platform — Trip Duration Predictor",
     version="1.0.0",
     lifespan=lifespan,

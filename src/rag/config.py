@@ -171,7 +171,7 @@ RAG_MAX_DISTANCE = float(
 
 def validate_config() -> None:
     """
-    Validate required Sentinel-AI RAG configuration.
+    Validate required Vigil RAG configuration.
     """
 
     if not NVIDIA_API_KEY:

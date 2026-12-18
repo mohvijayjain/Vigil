@@ -115,7 +115,7 @@ def test_retrain_runs_with_ascii_only_output(
     assert "Monitoring result indexed into ChromaDB" in out
     assert "AUTOMATIC RETRAINING TRIGGERED" in out
     assert "Challenger model PROMOTED." in out
-    assert "Sentinel AI Drift Pipeline Complete" in out
+    assert "Vigil Drift Pipeline Complete" in out
 
 
 def test_rejection_reported_with_ascii_only_output(
@@ -160,7 +160,7 @@ def test_non_ascii_error_text_cannot_crash_the_scorer(
     assert "Retraining pipeline failed: RuntimeError: connexion refus" in out
     assert "\\xe9" in out and "\\u2717" in out
     assert "Champion remains unchanged" in out
-    assert "Sentinel AI Drift Pipeline Complete" in out
+    assert "Vigil Drift Pipeline Complete" in out
 
 
 def test_non_ascii_result_values_cannot_crash_the_scorer(

@@ -14,7 +14,7 @@ EXAMPLES = [
 ]
 
 
-st.markdown("## Sentinel AI Assistant")
+st.markdown("## Vigil Assistant")
 
 if "chat" not in st.session_state:
     st.session_state.chat = []

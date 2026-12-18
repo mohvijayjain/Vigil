@@ -1,7 +1,7 @@
 # src/rag/documents.py
 
 """
-Document loader for Sentinel-AI RAG.
+Document loader for Vigil RAG.
 
 Reads project outputs and converts them into
 RAG-ready documents with metadata.
@@ -89,7 +89,7 @@ def load_drift_summary() -> List[Dict[str, Any]]:
         return []
 
     text = (
-        "Sentinel-AI drift monitoring report: "
+        "Vigil drift monitoring report: "
         f"{json.dumps(data, ensure_ascii=False)}."
     )
 
@@ -110,7 +110,7 @@ def load_drift_summary() -> List[Dict[str, Any]]:
 
 def load_project_documents() -> List[Dict[str, Any]]:
     """
-    Load all currently supported Sentinel-AI knowledge sources.
+    Load all currently supported Vigil knowledge sources.
     """
 
     documents: List[Dict[str, Any]] = []
@@ -130,7 +130,7 @@ if __name__ == "__main__":
     documents = load_project_documents()
 
     print("=" * 70)
-    print("SENTINEL-AI DOCUMENT LOADER TEST")
+    print("VIGIL DOCUMENT LOADER TEST")
     print("=" * 70)
 
     print(f"Documents loaded: {len(documents)}")

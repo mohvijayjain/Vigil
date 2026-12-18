@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // The browser only ever calls /api/... on this dev server. The dev server
-// forwards those calls to the Sentinel-AI API and adds the X-API-Key header
+// forwards those calls to the Vigil API and adds the X-API-Key header
 // itself, so the key never reaches the browser bundle.
 //
 // SENTINEL_API_URL / SENTINEL_API_KEY come from web/.env.local. They are NOT

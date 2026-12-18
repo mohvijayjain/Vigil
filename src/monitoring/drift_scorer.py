@@ -349,7 +349,7 @@ def report(message=""):
 if __name__ == "__main__":
 
     report("=" * 60)
-    report(" Sentinel AI - Drift Severity Scorer")
+    report(" Vigil - Drift Severity Scorer")
     report("=" * 60)
 
 
@@ -624,5 +624,5 @@ if __name__ == "__main__":
     )
 
     report("=" * 60)
-    report(" Sentinel AI Drift Pipeline Complete")
+    report(" Vigil Drift Pipeline Complete")
     report("=" * 60)

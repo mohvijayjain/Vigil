@@ -13,7 +13,7 @@ from src.rag.config import (
 
 class ChromaStore:
     """
-    Persistent ChromaDB store for Sentinel-AI RAG.
+    Persistent ChromaDB store for Vigil RAG.
 
     The collection uses cosine distance to match the query-side
     assumption in retriever.py: Chroma returns a DISTANCE where

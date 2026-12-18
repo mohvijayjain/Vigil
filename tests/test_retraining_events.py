@@ -347,7 +347,7 @@ def test_promoted_document_text_unchanged(rag):
     )
 
     assert document == (
-        "Sentinel-AI Retraining Event 5.\n"
+        "Vigil Retraining Event 5.\n"
         "Triggered at: 2026-10-06T12:00:00+00:00.\n"
         "Triggered reason: drift_detected.\n"
         "Challenger model RMSE: 4.100.\n"

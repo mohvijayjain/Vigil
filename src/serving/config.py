@@ -25,7 +25,7 @@ def require_api_key() -> str:
     if not API_KEY:
         raise RuntimeError(
             "API_KEY is not set. Set a strong, unique API_KEY in the "
-            "environment / .env before starting the Sentinel-AI API."
+            "environment / .env before starting the Vigil API."
         )
 
     return API_KEY
